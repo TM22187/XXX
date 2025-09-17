@@ -1,0 +1,534 @@
+/* Adapted from 13th Zodiac - Responsive Menu Styles */
+.menu, .menu * {
+    font-family: 'Poppins', sans-serif !important;
+}
+
+.menu-logo {
+    font-family: 'ICA Rubrik', sans-serif !important;
+}
+
+/* Reset and Base Styles */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Open Sans', sans-serif;
+    background-color: #f4f4f4;
+}
+
+/* Menu Styles */
+.menu {
+    width: 100%;
+    text-align: center;
+    padding: 0;
+    margin: 0;
+}
+
+.menu-mobile label {
+    background-color: #2c2c2c;
+    color: white;
+    padding: 12px 18px;
+    cursor: pointer;
+    display: inline-block;
+    border-radius: 5px;
+    transition: background 0.3s;
+}
+
+.menu-mobile label:hover {
+    background-color: grey;
+}
+
+.menu-desktop {
+    display: flex;
+    background-color: #2c2c2c;
+    padding: 12px 15px;
+    justify-content: space-around;
+    align-items: center;
+    position: fixed;
+    z-index: 9999;
+    width: 100%;
+    transition: all 0.3s ease;
+}
+
+.menu-desktop.sticky {
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.menu-logo {
+    color: white;
+    font-size: 30px;
+    font-weight: bold;
+}
+
+.menu-content a {
+    color: black;
+    padding: 12px 16px;
+    text-decoration: none;
+    display: block;
+    border-radius: 5px;
+    transition: background 0.3s;
+}
+
+.menu-login a {
+    background-color: white;
+    color: #2c2c2c;
+    padding: 8px 15px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: background 0.3s, color 0.3s;
+}
+
+.menu-links {
+    display: flex;
+    gap: 15px;
+}
+
+.menu-links a {
+    color: white;
+    text-decoration: none;
+    padding: 10px 20px;
+    font-size: 18px;
+    position: relative;
+    display: inline-block;
+    transition: transform 0.3s ease, background 0.3s, box-shadow 0.3s;
+}
+
+.menu-links a::after {
+    content: "";
+    position: absolute;
+    bottom: -5px;
+    left: 50%;
+    width: 0;
+    height: 2px;
+    background-color: white;
+    transition: width 0.3s ease, left 0.3s ease;
+}
+
+.menu-links a:hover::after {
+    width: 100%;
+    left: 0;
+}
+
+.menu-links .active {
+    background-color: grey;
+    border-radius: 5px;
+}
+
+.menu-login a:hover {
+    background-color: grey;
+    color: white;
+}
+
+.menu-mobile {
+    display: none;
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    z-index: 1000;
+}
+
+.menu-mobile input {
+    display: none;
+}
+
+.menu-content {
+    position: absolute;
+    background-color: white;
+    min-width: 160px;
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+    border-radius: 5px;
+    opacity: 0;
+    transform: translateY(-10px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    visibility: hidden;
+    left: 0;
+    top: 50px;
+}
+
+.menu-content a:hover {
+    background-color: #d2d2d2;
+}
+
+.menu-mobile input:checked + .menu-content {
+    opacity: 1;
+    transform: translateY(0);
+    visibility: visible;
+}
+
+@media (max-width: 810px) {
+    .menu-desktop {
+        display: none;
+        position: fixed;
+    }
+    .menu-mobile {
+        display: block;
+    }
+}
+
+/* Intro Section */
+.intro {
+    text-align: center;
+    padding: 100px 20px 60px; /* Extra padding for fixed menu */
+    background-color: #ffffff;
+    margin: 20px auto;
+    max-width: 800px;
+    border-radius: 8px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.1);
+}
+
+.intro h2 {
+    color: #004d99;
+    font-size: 2.5em;
+}
+
+.truck-sections {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 40px;
+    flex-wrap: wrap;
+}
+
+.truck {
+    background-color: #f8f9fa;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    cursor: pointer;
+    width: 200px;
+    text-align: center;
+    transition: transform 0.3s ease;
+}
+
+.truck:hover {
+    transform: scale(1.05);
+}
+
+.truck-icon {
+    font-size: 2.5em;
+    margin-bottom: 10px;
+    color: #004d99;
+}
+
+.details-popup {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.2);
+    z-index: 1000;
+    width: 300px;
+    text-align: center;
+}
+
+.close-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    cursor: pointer;
+    font-size: 1.5em;
+}
+
+/* Footer Styles (Copied from 13th Zodiac) */
+.site-footer {
+    background-color: #2c2c2c;
+    color: white;
+    padding: 20px 0;
+    margin-top: 20px;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.footer-top {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+.footer-animation {
+    width: 150px;
+    height: 150px;
+    position: relative;
+}
+
+.content {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.planet {
+    position: relative;
+    width: 100px;
+    height: 100px;
+    background-color: #7ea1bf;
+    border-radius: 100%;
+    box-shadow: inset -5px 5px 0px rgba(0, 0, 0, 0.2);
+    z-index: 2;
+}
+
+.planet .ring {
+    position: absolute;
+    width: 120px;
+    height: 120px;
+    border: 2px solid #7ea1bf;
+    border-radius: 100%;
+    z-index: 2;
+    left: calc(0px - 10px);
+    box-shadow: inset -3px 3px 0px rgba(0, 0, 0, 0.2);
+}
+
+.planet .ring:after {
+    content: "";
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    border-radius: 100%;
+    background-color: #7ea1bf;
+    box-shadow: inset 2px -10px 0px rgba(0, 0, 0, 0.1);
+}
+
+.planet .cover-ring {
+    position: absolute;
+    width: 100%;
+    height: 50%;
+    border-bottom-left-radius: 80%;
+    border-bottom-right-radius: 80%;
+    border-top-left-radius: 100px;
+    border-top-right-radius: 100px;
+    transform: translate(0px, -12px);
+    background-color: #546c8c;
+    z-index: 2;
+    box-shadow: inset 0px -2px 0px rgba(0, 0, 0, 0.1);
+}
+
+.planet .spots {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    z-index: 2;
+}
+
+.planet .spots span {
+    width: 20px;
+    height: 20px;
+    background-color: #3c4359;
+    position: absolute;
+    border-radius: 100%;
+    box-shadow: inset -2px 3px 0px rgba(0, 0, 0, 0.3);
+    animation: dots 5s ease infinite alternate;
+}
+
+@keyframes dots {
+    0% { box-shadow: inset -3px 3px 0px rgba(0, 0, 0, 0.3); }
+    100% { box-shadow: inset 3px 3px 0px rgba(0, 0, 0, 0.3); }
+}
+
+.planet .spots span:nth-child(1) {
+    top: 15px;
+    right: 35px;
+}
+
+.planet .spots span:nth-child(2) {
+    top: 25px;
+    left: 35px;
+    width: 10px;
+    height: 10px;
+}
+
+.planet .spots span:nth-child(3) {
+    top: 55px;
+    left: 15px;
+    width: 15px;
+    height: 15px;
+}
+
+.planet .spots span:nth-child(4) {
+    top: 55px;
+    left: 60px;
+    width: 25px;
+    height: 25px;
+}
+
+.planet .spots span:nth-child(5) {
+    top: 110px;
+    left: 45px;
+    width: 10px;
+    height: 10px;
+}
+
+.planet .spots span:nth-child(6) {
+    top: 115px;
+    left: 85px;
+    width: 7px;
+    height: 7px;
+}
+
+.planet .spots span:nth-child(7) {
+    top: 60px;
+    left: 100px;
+    width: 10px;
+    height: 10px;
+}
+
+.footer-branding {
+    text-align: center;
+    flex: 1;
+}
+
+.company-name {
+    font-size: 2em;
+    text-shadow: 0 0 10px #ffff00, 0 0 20px #ffff00, 0 0 30px #ffff00;
+    animation: glow 1.5s infinite alternate;
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 5px #ffff00, 0 0 10px #ffff00; }
+    to { text-shadow: 0 0 15px #ffff00, 0 0 25px #ffff00; }
+}
+
+.company-slogan {
+    font-size: 1em;
+    color: #ccc;
+}
+
+.footer-links-social {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+}
+
+.footer-links a {
+    color: #ddd;
+    text-decoration: none;
+    margin: 0 10px;
+    display: block;
+}
+
+.footer-links a:hover {
+    color: #17a2b8;
+}
+
+.footer-social a {
+    color: white;
+    margin: 0 10px;
+    font-size: 1.5em;
+}
+
+.footer-social a:hover {
+    color: #17a2b8;
+}
+
+.footer-divider {
+    border: 0;
+    height: 1px;
+    background: #555;
+    margin: 20px 0;
+}
+
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+.footer-copyright {
+    font-size: 0.9em;
+}
+
+.footer-dont-click {
+    flex: 1;
+    text-align: center;
+    margin-right: 130px;
+}
+
+.footer-dont-click a {
+    color: #ddd;
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: color 0.3s ease;
+}
+
+.footer-dont-click a:hover {
+    color: #ff0000;
+}
+
+/* From Uiverse.io by vinodjangid07 */
+.button {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background-color: rgb(20, 20, 20);
+    border: none;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0px 0px 0px 4px rgba(255, 255, 255, 0.253);
+    cursor: pointer;
+    transition-duration: 0.3s;
+    overflow: hidden;
+    position: relative;
+}
+
+.svgIcon {
+    width: 12px;
+    transition-duration: 0.3s;
+}
+
+.svgIcon path {
+    fill: white;
+}
+
+.button:hover {
+    width: 140px;
+    border-radius: 50px;
+    transition-duration: 0.3s;
+    background-color: rgb(255, 255, 255);
+    align-items: center;
+}
+
+.button:hover .svgIcon {
+    transition-duration: 0.3s;
+    transform: translateY(-200%);
+}
+
+.button::before {
+    position: absolute;
+    bottom: -20px;
+    content: "Back to Top";
+    color: white;
+    font-size: 0px;
+}
+
+.button:hover::before {
+    font-size: 13px;
+    opacity: 1;
+    bottom: unset;
+    color: black;
+    transition-duration: 0.3s;
+}
+
+.footer-to-top {
+    margin-left: 130px;
+}
